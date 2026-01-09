@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>JS Mini Project (Day10)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /*1*/
+         body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+            border-radius: 8px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #resetBtn {
+            background-color: #dc3545;
+        }
+
+        #resetBtn:hover {
+            background-color: #a71d2a;
+        }
+
+        .counter-box {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+/*2*/
+#preview {
+            width: 250px;
+            height: 250px;
+            border: 2px dashed #777;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        #preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+/*3*/
+#message {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: green;
+        }
+/*4*/
+.quiz-box {
+            width: 400px;
+            padding: 20px;
+            border: 2px solid #333;
+            border-radius: 10px;
+        }
+
+        .option {
+            padding: 10px;
+            border: 1px solid #666;
+            border-radius: 6px;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        .option.correct {
+            background-color: #4caf50;
+            color: #fff;
+        }
+
+        .option.wrong {
+            background-color: #f44336;
+            color: #fff;
+        }
+
+        #nextBtn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+        }
+/*5*/
+ #dragItem {
+            width: 120px;
+            height: 120px;
+            background: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: grab;
+        }
+
+        #dropArea {
+            width: 300px;
+            height: 200px;
+            border: 3px dashed #555;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 18px;
+        }
+
+        #dropArea.active {
+            border-color: green;
+            color: green;
+        }
+/*6*/
+ #inputBox {
+            width: 300px;
+            padding: 10px;
+            font-size: 18px;
+            border: 2px solid #333;
+            border-radius: 8px;
+        }
+
+        #lastKey {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: green;
+        }
+
+        #keyList {
+            margin-top: 20px;
+            padding-left: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+<h1>Mini project 1 : Click Counter App </h1>
+    <h2>Button Click Counter</h2>
+
+    <button id="clickBtn">Click Me</button>
+    <button id="resetBtn">Reset</button>
+
+    <div class="counter-box">
+        Count: <span id="count">0</span>
+    </div>
+
+    <script>
+        let count = 0;
+
+        const clickBtn = document.getElementById("clickBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const countDisplay = document.getElementById("count");
+
+        // Increase count on click
+        clickBtn.addEventListener("click", () => {
+            count++;
+            countDisplay.textContent = count;
+        });
+
+        // Reset count
+        resetBtn.addEventListener("click", () => {
+            count = 0;
+            countDisplay.textContent = count;
+        });
+    </script><hr>
+
+<h1>Mini Project 2 : Image Preview Before Uploading </h1>
+     <h2>Image Preview Before Upload</h2>
+
+    <!-- File Input -->
+    <input type="file" id="imageInput" accept="image/*">
+
+    <!-- Preview Box -->
+    <div id="preview">
+        <p>No image selected</p>
+    </div>
+
+    <script>
+        const imageInput = document.getElementById("imageInput");
+        const preview = document.getElementById("preview");
+
+        imageInput.addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+
+                preview.innerHTML = ""; // Clear previous content
+
+                reader.addEventListener("load", function () {
+                    const img = document.createElement("img");
+                    img.src = this.result;
+                    preview.appendChild(img);
+                });
+
+                reader.readAsDataURL(file);
+            } else {
+                preview.innerHTML = "<p>No image selected</p>";
+            }
+        });
+    </script><hr>
+
+<h1>Mini Project 3: Keyboard Shortcut Trigger</h1>
+       <h2>Keyboard Shortcut Demo</h2>
+    <p>Try pressing: <b>Ctrl + S</b> or <b>Alt + M</b></p>
+
+    <div id="message"></div>
+
+    <script>
+        const message = document.getElementById("message");
+
+        document.addEventListener("keydown", function (event) {
+            // Prevent browser default action for Ctrl+S
+            if (event.ctrlKey && event.key === "s") {
+                event.preventDefault();
+                message.textContent = "Save Triggered (Ctrl + S)";
+            }
+
+            // Detect Alt + M
+            if (event.altKey && event.key.toLowerCase() === "m") {
+                message.textContent = "Menu Triggered (Alt + M)";
+            }
+
+            // Add more shortcuts if needed:
+            // if(event.shiftKey && event.key === "K") { ... }
+        });
+    </script><hr>
+    
+<h1>Mini Project 4: Quiz App with Live Score</h1>
+    <h2>Simple Quiz</h2>
+
+    <div class="quiz-box">
+        <h3 id="questionText"></h3>
+        <div id="options"></div>
+
+        <button id="nextBtn" style="display:none;">Next</button>
+
+        <h3 id="scoreBox" style="margin-top:20px;"></h3>
+    </div>
+
+    <script>
+        // Questions
+        const quizData = [
+            {
+                question: "Which is the largest planet?",
+                options: ["Earth", "Mars", "Jupiter", "Venus"],
+                answer: "Jupiter"
+            },
+            {
+                question: "5 + 7 = ?",
+                options: ["10", "12", "13", "11"],
+                answer: "12"
+            },
+            {
+                question: "The capital of India?",
+                options: ["Mumbai", "Delhi", "Kolkata", "Chennai"],
+                answer: "Delhi"
+            }
+        ];
+
+        let current = 0;
+        let score = 0;
+
+        const questionText = document.getElementById("questionText");
+        const optionsBox = document.getElementById("options");
+        const nextBtn = document.getElementById("nextBtn");
+        const scoreBox = document.getElementById("scoreBox");
+
+        // Load question
+        function loadQuestion() {
+            const q = quizData[current];
+            questionText.textContent = q.question;
+
+            optionsBox.innerHTML = "";
+            nextBtn.style.display = "none";
+
+            q.options.forEach(optionText => {
+                const btn = document.createElement("div");
+                btn.textContent = optionText;
+                btn.className = "option";
+
+                btn.addEventListener("click", () => checkAnswer(btn, q.answer));
+
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedBtn, correctAns) {
+            const allOptions = document.querySelectorAll(".option");
+
+            allOptions.forEach(btn => btn.style.pointerEvents = "none");
+
+            if (selectedBtn.textContent === correctAns) {
+                selectedBtn.classList.add("correct");
+                score++;
+            } else {
+                selectedBtn.classList.add("wrong");
+
+                allOptions.forEach(btn => {
+                    if (btn.textContent === correctAns) {
+                        btn.classList.add("correct");
+                    }
+                });
+            }
+
+            nextBtn.style.display = "block";
+        }
+
+        nextBtn.addEventListener("click", () => {
+            current++;
+
+            if (current < quizData.length) {
+                loadQuestion();
+            } else {
+                showScore();
+            }
+        });
+
+        function showScore() {
+            questionText.textContent = "Quiz Completed!";
+            optionsBox.innerHTML = "";
+            nextBtn.style.display = "none";
+
+            scoreBox.textContent = `Your Score: ${score} / ${quizData.length}`;
+        }
+
+        // Start quiz
+        loadQuestion();
+    </script><hr>
+    
+<h1>Mini project 5 :Drag and Drop Box </h1>
+    <h2>Drag and Drop Box</h2>
+
+    <!-- Draggable Element -->
+    <div id="dragItem" draggable="true">Drag Me</div>
+
+    <!-- Drop Zone -->
+    <div id="dropArea">Drop Here</div>
+
+    <script>
+        const dragItem = document.getElementById("dragItem");
+        const dropArea = document.getElementById("dropArea");
+
+        dragItem.addEventListener("dragstart", () => {
+            dragItem.style.opacity = "0.5";
+        });
+
+        dragItem.addEventListener("dragend", () => {
+            dragItem.style.opacity = "1";
+        });
+
+        // Drag Over
+        dropArea.addEventListener("dragover", (event) => {
+            event.preventDefault();
+            dropArea.classList.add("active");
+        });
+
+        dropArea.addEventListener("dragleave", () => {
+            dropArea.classList.remove("active");
+        });
+
+        // Drop Event
+        dropArea.addEventListener("drop", () => {
+            dropArea.classList.remove("active");
+            dropArea.textContent = "Item Dropped!";
+        });
+    </script><hr>    
+
+<h1>Mini project 6 :Keyboard Event: Real-Time Key Logger</h1>
+     <h2>Real-Time Key Press Display</h2>
+
+    <!-- Input Field -->
+    <input type="text" id="inputBox" placeholder="Type here...">
+
+    <!-- Last Key Pressed -->
+    <div id="lastKey">Last Key: None</div>
+
+    <!-- List of All Pressed Keys -->
+    <ul id="keyList"></ul>
+
+    <script>
+        const inputBox = document.getElementById("inputBox");
+        const lastKey = document.getElementById("lastKey");
+        const keyList = document.getElementById("keyList");
+
+        inputBox.addEventListener("keydown", function(event) {
+            const key = event.key;
+
+            // Update last key pressed
+            lastKey.textContent = "Last Key: " + key;
+
+            // Add to list of keys
+            const li = document.createElement("li");
+            li.textContent = key;
+            keyList.appendChild(li);
+        });
+    </script>
+
+</body>
+</html>
